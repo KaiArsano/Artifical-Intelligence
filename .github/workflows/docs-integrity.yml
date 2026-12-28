@@ -1,0 +1,46 @@
+name: Documentation integrity
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-integrity:
+    name: Documentation integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate project documentation structure
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "README.md"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            "docs/plans/master-architecture-and-development-plan-v1.1.md"
+            "docs/plans/phase-roadmap.md"
+            "docs/specifications/phase-specification-template.md"
+            "docs/verification/phase-status.md"
+          )
+
+          for file in "${required_files[@]}"; do
+            test -s "$file" || { echo "::error file=$file::Required file is missing or empty"; exit 1; }
+          done
+
+          for phase in {0..18}; do
+            grep -Eq "^[|] *${phase} *[|]" docs/plans/phase-roadmap.md || {
+              echo "::error::Phase $phase is missing from the roadmap"
+              exit 1
+            }
+          done
+
+          echo "Documentation structure and Phase 0–18 roadmap checks passed."

@@ -1,0 +1,41 @@
+name: Phase work
+description: Propose or track work belonging to a roadmap phase
+title: "[Phase XX] "
+labels: ["phase"]
+body:
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      description: Use the phase number and name from docs/plans/phase-roadmap.md.
+      placeholder: "Phase 0 — Master Specification and Architecture Freeze"
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: State the specific result this work should establish.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements and constraints
+      description: Link the master plan, phase specification, ADR and applicable invariants.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write measurable, reviewable pass conditions.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and dependencies
+      description: Identify required sources, tests, reviewers, tools and resource measurements.
+    validations:
+      required: false

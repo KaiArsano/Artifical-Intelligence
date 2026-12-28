@@ -1,0 +1,44 @@
+# Rust build outputs
+/target/
+**/target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.local/
+
+# Local databases and transient state
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.journal
+*.log
+
+# Local experiential memory and indexes (must remain laptop-local)
+.local-memory/
+experiential-memory/
+memory-local/
+
+# Model weights and generated inference artifacts
+*.gguf
+*.ggml
+models/
+model-cache/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
