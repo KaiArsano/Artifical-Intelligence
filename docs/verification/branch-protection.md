@@ -1,44 +1,43 @@
 # Main Branch Protection
 
-## Intended policy
+## Applied policy
 
-The default branch is main. Routine development should happen on short-lived topic branches and reach main through pull requests.
+**Branch:** `main`  
+**Protection status:** Enabled and verified  
+**Applied:** 2026-12-28  
+**Administrative account:** `KaiArsano`
 
-Recommended classic branch-protection rule:
-
-| Setting | Value |
+| Setting | Verified value |
 |---|---|
-| Branch name pattern | main |
 | Require a pull request before merging | Enabled |
-| Required approving reviews | 0 for the current single-maintainer workflow; increase to 1 when a second independent reviewer is available |
+| Required approving reviews | 0 (single-maintainer workflow; increase to 1 when an independent reviewer is available) |
+| Dismiss stale reviews on new commits | Enabled |
 | Require conversation resolution | Enabled |
 | Require status checks before merging | Enabled |
-| Required status check | Documentation integrity |
+| Required status check | `Documentation integrity` |
 | Require branches to be up to date | Enabled |
+| Enforce rules for administrators | Enabled |
 | Allow force pushes | Disabled |
 | Allow deletions | Disabled |
-| Do not allow bypassing the above settings | Enabled, so administrators also follow the PR path |
+| Lock branch | Disabled |
 
-The repository currently has one uniquely named check, Documentation integrity. It passed on PR #1 on 2026-12-28. Select that exact check name in the protection-rule UI after it appears in the status-check list.
+The zero-approval setting keeps the pull-request requirement active without deadlocking a single-maintainer repository. A user cannot approve their own pull request. Increase the approval threshold when an independent reviewer is available.
 
-The zero-review default avoids deadlocking a single-maintainer repository: a user cannot approve their own pull request. Add a one-approval requirement once another independent reviewer is available. The PR requirement, required check, conversation resolution and administrator enforcement still keep changes on the reviewable PR path.
+## Verification record
 
-## Configure in GitHub
+GitHub accepted the update through the GitHub branch-protection API and the settings were read back through the GitHub integration.
 
-1. Open the repository and choose **Settings**.
-2. Under **Code, planning, and automation**, open **Branches**.
-3. Under **Branch protection rules**, choose **Add classic branch protection rule**.
-4. Set **Branch name pattern** to main.
-5. Enable the settings in the table above.
-6. Save the rule.
-7. Recheck the branch page and confirm main reports as protected; also verify a pull request cannot merge while the required check is failing.
+The branch metadata subsequently reported:
+
+- `protected: true`
+- `protection.enabled: true`
+- Required status context: `Documentation integrity`
+- Required status check is bound to the GitHub Actions application (app ID 15368).
+
+The Documentation integrity workflow passed on PR #1 on 2026-12-28. The rule requires the branch to be up to date before merging.
+
+## Maintain the policy
+
+Review the rule whenever the required CI check is renamed or additional workflows become merge-critical. Do not remove the pull-request or status-check requirement as a routine convenience.
 
 GitHub's official guide: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule
-
-## Initial audit record
-
-**Audit date:** 2026-12-28  
-**Observed state:** main was not protected (GitHub branch metadata reported protected=false and protection.enabled=false); no repository rulesets were listed.  
-**Action:** protection policy documented here; the rule itself remains to be enabled in repository Settings.
-
-After configuration, update this record with the applied rule, reviewer threshold, status-check name, date and a verification reference. Do not mark protection enabled until GitHub confirms it.
