@@ -29,4 +29,4 @@ Use precise outcomes: PASS, FAIL, BLOCKED, NOT RUN, or NOT APPLICABLE. A solver'
 7. Require correction of blocking findings and re-review of the updated commit.
 8. Record a final acceptance decision; do not infer it from merge status.
 
-Use [independent-review-template.md](independent-review-template.md) for reviews. Track phase-level state in [phase-status.md](phase-status.md).
+Use [independent-review-template.md](independent-review-template.md) for reviews. Track phase-level state in [phase-status.md](phase-status.md). See [main branch protection](branch-protection.md) for the recommended default-branch policy.
