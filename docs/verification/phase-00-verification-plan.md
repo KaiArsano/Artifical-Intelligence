@@ -20,7 +20,7 @@ Runtime controls described here are future acceptance obligations. No runtime te
 | V0-DOC-03 | Internal links in new and updated Markdown | All relative links resolve to tracked files/headings | NOT RUN — final PR tree link audit pending |
 | V0-DOC-04 | Markdown fence/heading/table review | No unclosed fences; headings and tables readable | NOT RUN — final PR review pending |
 | V0-DOC-05 | Changed-file scope audit | Documentation only; no runtime code/dependency/model | PASS — planned change set contains Markdown only |
-| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds | NOT RUN — must run after PR creation |
+| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds | PASS — [run 52460325111](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52460325111) on head `2cc34d3e287174476ae8b06afba77ee66fdb09e2`; job and validation step completed successfully |
 
 The repository workflow checks a short list of required files and the 19 roadmap entries. A successful workflow does not prove security, runtime behavior, architecture correctness or Phase 0 acceptance.
 
