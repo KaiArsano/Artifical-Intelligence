@@ -1,6 +1,6 @@
 # Phase 0 Requirement-to-Document Traceability
 
-**Specification:** [Phase 0 Master Specification v0.9.0](../specifications/phase-00-master-specification-v1.0.md)  
+**Specification:** [Phase 0 Master Specification v1.0.0-draft](../specifications/phase-00-master-specification-v1.0.md)  
 **Status:** Mapping prepared; review and owner acceptance pending.
 
 | Requirement | Coverage in specification | Supporting artifact / record | Verification evidence |

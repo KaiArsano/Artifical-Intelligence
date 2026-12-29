@@ -1,7 +1,7 @@
 # Phase 0 — Master Specification and Architecture Freeze
 
 > **Status:** Proposed freeze candidate — owner approval and independent verification pending  
-> **Specification version:** 0.9.0  
+> **Specification version:** 1.0.0-draft  
 > **Baseline:** Master Architecture and Development Plan, Version 1.1  
 > **Phase:** 0 — Master Specification and Architecture Freeze  
 > **Target:** CPU-first Linux laptop, approximately 8 GB RAM  

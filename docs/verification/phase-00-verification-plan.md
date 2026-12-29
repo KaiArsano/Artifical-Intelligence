@@ -1,7 +1,7 @@
 # Phase 0 Verification Plan and Evidence Register
 
 **Phase:** 0 — Master Specification and Architecture Freeze  
-**Specification:** v0.9.0 proposed freeze candidate  
+**Specification:** v1.0.0-draft proposed freeze candidate  
 **Scope:** Documentation and architecture review only  
 **Date:** 2026-12-29
 
