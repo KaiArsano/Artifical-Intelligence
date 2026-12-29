@@ -34,7 +34,7 @@ The repository setup and Phase 0 specification package establish documentation a
 - Owner decisions OD-01–OD-12: pending.
 - Proposed ADR-0002–ADR-0005: pending owner approval.
 - Independent review findings: corrections committed for cognition ownership, invariant traceability, OS-level neural isolation test coverage, rule/policy data contracts, specification index and evidence records; independent re-review is pending.
-- Documentation integrity CI: PASS on the pre-correction PR head — [run 52460434756](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52460434756) validated exact commit `a91310cfe109934a53c1b0ef2b098192adfc5d9a`. The review-correction commit requires its own CI run before its checks can be marked passed.
+- Documentation integrity CI: PASS — [run 52488631168](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52488631168) validated exact review-correction commit `5c341669cef160111e4fe05a2e9ecd8c8f8319ca`; the Documentation integrity job and validation step succeeded. Later commits require their own run.
 - Runtime implementation tests: NOT RUN / NOT APPLICABLE to this documentation-only phase.
 - Independent review and final acceptance: BLOCKED pending owner approval and independent review.
 
