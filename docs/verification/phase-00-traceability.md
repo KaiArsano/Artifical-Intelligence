@@ -14,7 +14,7 @@
 | RQ-07 Tool permissions and human authorization | §8 | ADR-0004; Architecture Views §4 | P0-AC-07; approval replay/denial tests |
 | RQ-08 Security boundaries and threat model | §9 | SECURITY.md; Verification Plan | P0-AC-08; threat-to-test mapping |
 | RQ-09 Resource budgets and target hardware | §10 | benchmarks/README.md | P0-AC-09; target-hardware benchmark record |
-| RQ-10 Data models, interfaces, dependencies, failure | §§11–13 | Architecture Views §5 | P0-AC-10; contract/recovery tests |
+| RQ-10 Data models, interfaces, dependencies, failure | §§11.1–11.9, 12–13 | Architecture Views §5 | P0-AC-10; contract/recovery tests |
 | RQ-11 Verification, acceptance, negative tests, reproducibility | §14 | Phase 0 Verification Plan | P0-AC-11; independent review record |
 | RQ-12 Risks, contradictions and owner decisions | §§15–17 | Owner Decision Register; ADR-0002–0005 | P0-AC-12; owner-decision audit |
 | RQ-13 Every user-mandated architecture constraint | §§2, 5–10 | ADRs 0001–0005 and diagrams | Constraint-by-constraint diff/spec audit |
@@ -23,18 +23,20 @@
 
 ## Constraint-level traceability
 
-| Constraint | Normative anchor | How enforced in design | Test or evidence |
+| Invariant | Normative anchor | Enforcement mechanism | Required verification evidence |
 |---|---|---|---|
-| Rust symbolic host is authoritative | INV-01; §§3–4 | Host owns task state, policy, adapters and execution | Neural isolation and action-dispatch tests |
-| Neural thinker is optional and bounded | INV-02; §6 | Host chooses consultation and validates proposals | Host-without-model test |
-| Only LFM3-1.7B text-only through llama.cpp | INV-03; §6.1 | Single-model allowlist; changes require ADR | Deployment artifact/config audit |
-| Neural has no direct tool/file/MCP/memory/rule/approval authority | INV-04; §6.3–6.6 | OS isolation and protocol without action endpoints | Negative access tests and process inspection |
-| User memory distinct from system experience | INV-05; §5 | Separate domain, access, retention and provenance | Cross-domain access/write/delete tests |
-| ESM local-only by default | INV-06; §5.1 | No remote-sync connector for ESM | Configuration/API/network tests |
-| Consequential actions require human authorization | INV-08; §8 | Digest-bound host approval | Approval denial/replay/change tests |
-| Specialist engines evaluated before adoption | INV-09; §7 | Registry admission state machine | Unapproved-engine denial and license evidence |
-| 8 GB CPU-first Linux target | §10 | Measurement-led admission and load gating | Reproducible target-hardware benchmark |
-| Unknown is not success | INV-10; §§3.3, 11.7, 13 | Explicit result algebra | Timeout/unknown/partial-outcome tests |
+| INV-01 — Symbolic Rust host is authoritative | §§2, 3.1–3.2, 4, 8 | Host-owned task state machine, policy engine, typed adapters and execution controller | P0-N05, P0-N19–N21; action-dispatch and authority-transition tests |
+| INV-02 — Neural thinker is optional, bounded and proposal-only | §§2, 4.1, 6.1–6.2 | Host decides whether to consult; proposal-only protocol; no model-owned task transition | P0-N01–N10; host-without-model test |
+| INV-03 — Only LFM3-1.7B text-only through llama.cpp is planned | §§2, 6.1 | Single-model deployment allowlist; any substitution requires owner-reviewed ADR | P0-N10; artifact/configuration identity and hash audit |
+| INV-04 — Neural has no execution, file, MCP, persistent-memory, rule or approval authority | §§2, 6.2–6.6, 8, 9.2.1 | No action endpoints in protocol; least-privilege process, OS isolation and host-only adapters | P0-N01–N08, P0-N31–N36; process/namespace/capability inspection |
+| INV-05 — User memory and system experiential memory are separate | §§2, 5.1–5.5 | Separate ownership domains, stores/namespaces, authorization, provenance and lifecycle | P0-N11, P0-N13; cross-domain access/write/delete tests |
+| INV-06 — System experiential memory is local and never auto-syncs remotely | §§2, 5.1, 6.3, 9.2 | Laptop-internal storage policy; no ESM remote-sync connector or network export | P0-N12, P0-N31; configuration/API/network-boundary tests |
+| INV-07 — Project artifacts remain in original authorized repositories/storage | §§2, 5.1, 5.3, 5.5 | Artifact references and permitted abstractions only; no default artifact copying into either memory domain | P0-N13–N15; source/hash/reference audit and artifact-copy denial test |
+| INV-08 — Consequential actions require applicable human authorization | §§2, 8.2–8.4 | Host classification, scoped capability and action-digest-bound approval gate | P0-N05, P0-N19–N21, P0-N26; deny/replay/expiry/changed-plan tests |
+| INV-09 — Specialist engines require evaluation before adoption | §§2, 7.1–7.3, 12 | Candidate/evaluating/approved registry lifecycle; capability, security, resources, provenance and license gates | P0-N16–N18; unapproved-engine denial and admission evidence |
+| INV-10 — Unknown, timeout and incomplete outcomes are not success | §§2, 3.3, 11.7, 13 | Explicit result algebra and no optimistic success defaults | P0-N17, P0-N25–N28; timeout/unknown/partial-outcome tests |
+| INV-11 — Prompts and neural explanations are not security controls or proof | §§2, 3.1, 6.6, 9.4, 14.2 | OS/host enforcement; substantive validation and evidence-backed result labels | P0-N01–N08, P0-N19–N24; prompt-injection and false-confidence/approval tests |
+| INV-12 — Neural failure cannot disable unrelated deterministic capabilities | §§1.2, 4.1, 6.6, 13.1 | Optional lazy adapter; dependency isolation; deterministic path independent of inference process | P0-N09; run the non-neural functional suite with model absent, crashed and timed out |
 
 ## Coverage notes
 

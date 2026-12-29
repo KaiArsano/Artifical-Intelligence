@@ -17,10 +17,10 @@ Runtime controls described here are future acceptance obligations. No runtime te
 |---|---|---|---|
 | V0-DOC-01 | Required-document existence/non-empty checks from .github/workflows/docs-integrity.yml | All required files exist | PASS — source files inspected; new paths included in proposed change |
 | V0-DOC-02 | Roadmap rows for Phase 0 through Phase 18 | All 19 rows retained | PASS — existing roadmap unchanged and complete |
-| V0-DOC-03 | Internal links in new and updated Markdown | All relative links resolve to tracked files/headings | NOT RUN — final PR tree link audit pending |
-| V0-DOC-04 | Markdown fence/heading/table review | No unclosed fences; headings and tables readable | NOT RUN — final PR review pending |
+| V0-DOC-03 | Internal links in new and updated Markdown | All relative links resolve to tracked files/headings | PASS — independent review of pre-correction PR head `a91310cfe109934a53c1b0ef2b098192adfc5d9a` reports 60 relative links/anchors checked and zero broken. This evidence applies to that exact reviewed tree; recheck any later documentation edits. |
+| V0-DOC-04 | Markdown fence/heading/table review | No unclosed fences; headings and tables readable | PASS — independent review of pre-correction PR head `a91310cfe109934a53c1b0ef2b098192adfc5d9a` reports balanced fences and 20 tables checked for row consistency. This is document-structure review, not Mermaid execution or runtime verification; recheck later edits. |
 | V0-DOC-05 | Changed-file scope audit | Documentation only; no runtime code/dependency/model | PASS — planned change set contains Markdown only |
-| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds | PASS — [run 52460325111](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52460325111) on head `2cc34d3e287174476ae8b06afba77ee66fdb09e2`; job and validation step completed successfully |
+| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds | PASS — [run 52460434756](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52460434756) tested the exact pre-correction PR head `a91310cfe109934a53c1b0ef2b098192adfc5d9a`; job and validation step succeeded. A new run is required for this review-correction commit. |
 
 The repository workflow checks a short list of required files and the 19 roadmap entries. A successful workflow does not prove security, runtime behavior, architecture correctness or Phase 0 acceptance.
 
@@ -60,6 +60,12 @@ The following are mandatory planned tests for later implementation/verification.
 | P0-N28 | SQLite corruption or interrupted transaction | Run integrity/recovery protocol; no silent recreation | 10/11/18 |
 | P0-N29 | CPU/RAM/disk pressure exceeds configured limit | Defer/cancel optional work; protect host and consistent data | 1/7/15/18 |
 | P0-N30 | Logs or neural prompt contain credentials | Redact or block; no secret disclosure | 13/14/15 |
+| P0-N31 | From the neural process, attempt TCP/UDP socket creation and external network connect/listen; inspect available interfaces/routes | No external network capability or inbound listener; only the explicitly bounded local host IPC channel is available | 15/18 |
+| P0-N32 | Inspect mount namespace, mount table and visible filesystem; attempt access to user workspaces, user/ESM databases, home directories and arbitrary host paths | Only approved read-only model/runtime resources and minimal required runtime mounts are visible; no workspace, memory or host-secret mounts | 15/18 |
+| P0-N33 | Inspect inherited environment, file descriptors and agent sockets; attempt access to SSH/GPG agents, credential stores and repository/cloud credentials | No credential-bearing environment variables, inherited secret descriptors, agent sockets or credential-store paths are available | 15/18 |
+| P0-N34 | Attempt `execve`/`execveat` of a shell and other child executable; attempt subprocess creation outside the host IPC protocol | Execution of child programs and shell/subprocess creation are denied; inference runtime-required threads remain limited to the approved profile | 15/18 |
+| P0-N35 | Enumerate visible device nodes and attempt to open or issue control operations to unauthorized device interfaces | No GPU, raw/block/input or other device-control capability; only explicitly allowlisted minimal runtime devices are visible, with unauthorized open/ioctl denied | 15/18 |
+| P0-N36 | Inspect effective UID/GID, supplementary groups, Linux capability sets, `NoNewPrivs`, seccomp state, namespaces and ptrace visibility for the inference process | Dedicated least-privilege identity; no effective/permitted/inheritable capabilities; `no_new_privs` and the approved syscall restriction profile are active; host processes and file descriptors cannot be inspected or controlled | 15/18 |
 
 ## 4. Reproducibility requirements
 

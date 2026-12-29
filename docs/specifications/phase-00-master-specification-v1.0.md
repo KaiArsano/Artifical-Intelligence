@@ -147,8 +147,29 @@ Security denial, cancellation, approval, resource pressure and failure may inter
 | Execution controller | Execute authorized typed actions | Approved operations only | No arbitrary model-generated shell string |
 | Verification controller | Check preconditions, postconditions, provenance and test evidence | Assign evidence-backed result labels | Successful execution is not proof of correctness |
 | Recovery controller | Handle interruption, rollback/compensation and reconciliation | Recovery actions under same permissions | Unknown external side effects remain unresolved |
+| Social cognition | Represent user intent, explicit preferences, ambiguity, interaction context and decisions reserved to the user | Host-owned intent model; supplies structured interpretations to the task interpreter, policy engine and memory controller | Does not infer private mental states; speculative preferences are not persisted as user facts; user-owned decisions remain with the user (Phase 9) |
+| Language processing | Apply deterministic parsing to known commands, identifiers and structured inputs; request bounded neural assistance for unfamiliar or ambiguous language | Host-owned parser and language coordinator; may send minimized context to the neural adapter and receives proposal-only interpretations | Neural interpretation is advisory; explicit instructions, assumptions and unknown intent remain distinct (Phase 9) |
+| Procedural knowledge | Represent reusable procedures with preconditions, steps, invariants, dependencies, failure conditions, recovery and verification methods | Host-owned procedure registry; planner selects candidate procedures and rechecks them against current environment, permissions and resource state | A remembered procedure never grants a permission or bypasses fresh authorization; schema learning is coordinated with ESM (Phases 7 and 10) |
+| Operational-environment monitor | Observe CPU/RAM/disk, process and service state, model/engine availability, network/storage status, queues and errors | Host-owned telemetry and resource controller; informs attention, value/risk assessment, planning, execution and recovery | Observations are evidence with freshness/source; telemetry can defer or stop work but cannot grant permission (Phase 7) |
+| Consolidation controller | Review eligible experience records, propose schema merge/revision, detect duplicates and contradictions, revalidate freshness and update recognition indexes | Host-owned offline/on-demand maintenance; consumes validated experience and sends changes through memory/provenance controls | Model may propose an abstraction but cannot write, promote or approve it; consolidation cannot cross ownership/reuse boundaries (Phase 11) |
+| Forgetting and retention controller | Manage retrieval decay, archival and authorized deletion as distinct lifecycle operations | Host-owned retention policy; coordinates with the memory controller, provenance/audit records and user deletion instructions | Decay is not deletion; system cleanup cannot delete user memory, project artifacts, rules or protected records; deletion requires the owning authority (Phase 11) |
 
-### 4.3 Typed task states
+### 4.3 Cognitive-function ownership and phase interactions
+
+The following cross-cutting functions are explicit host-owned subsystems. They participate in the executive cycle rather than acting as autonomous agents.
+
+| Function | Primary owner | Inputs and interactions | Outputs / permitted effects | Later phase |
+|---|---|---|---|---|
+| Social cognition | Rust task interpreter and social-context service | User messages, explicit preferences, prior authorized interaction context; coordinates with language processing, task interpretation and memory ownership checks | Structured intent, ambiguity, preference evidence and clarification requirements | Phase 9 |
+| Language processing | Rust deterministic parser and language coordinator; optional neural adapter for bounded assistance | Structured syntax and known command grammars first; only unresolved language is sent through the host-controlled neural protocol | Parsed command/intent or advisory alternative interpretations with assumptions and uncertainty | Phase 9 |
+| Procedural knowledge | Rust procedure registry and planner | Approved procedures, current task, environment telemetry, resource state and scoped capabilities | Candidate procedure and required preconditions, checks, steps, recovery and verification | Phase 7; schema learning in Phase 10 |
+| Operational-environment monitoring | Rust telemetry/resource controller | OS and service observations, resource counters, storage/network/model/engine status | Freshness-labelled environment state, pressure signals and availability events for attention/planning/recovery | Phase 7 |
+| Consolidation | Rust experiential-memory lifecycle controller | Completed eligible experience, provenance, validation history, counterexamples and scope | Candidate merge/revision or approved schema update after host validation | Phase 11 |
+| Forgetting and retention | Rust memory/retention controller | Ownership domain, retention rules, freshness, retrieval history and explicit deletion requests | Retrieval decay, archival or authorized deletion as distinct outcomes | Phase 11 |
+
+These components do not receive independent execution authority. Social cognition cannot invent user consent; procedural memory cannot grant capabilities; telemetry cannot bypass security rules; and consolidation/forgetting cannot administer memory through the neural model. Phases 7, 9, 10 and 11 refine algorithms and concrete data structures without changing these ownership boundaries.
+
+### 4.4 Typed task states
 
 Minimum task states:
 `RECEIVED`, `INTERPRETING`, `READY`, `PLANNING`, `AWAITING_APPROVAL`, `APPROVED`, `EXECUTING`, `VERIFYING`, `COMPLETED`, `FAILED`, `BLOCKED`, `CANCELLED`, `INCOMPLETE`, `UNKNOWN_OUTCOME`.
@@ -373,7 +394,7 @@ Record task/action ID, actor, capability, policy decision, approval reference/di
 |---|---|---|
 | Prompt injection in repository, document, web page or MCP data | Tool misuse or policy override | Treat as data; strip/label instructions; host-only policy; adversarial fixture |
 | Neural output contains shell/tool instructions | Unauthorized execution | Inert proposal type; no dispatch path; negative test |
-| Neural process compromise | File, credential or memory disclosure | Dedicated OS identity, no mounts/network/secrets, constrained IPC; isolation tests |
+| Neural process compromise | File, credential or memory disclosure | Dedicated OS identity, isolated namespaces or equivalent, minimal read-only model/runtime mounts, no network or inherited credentials, no subprocess/device authority, constrained IPC; P0-N31–P0-N36 |
 | Path traversal, symlink race, TOCTOU | Unauthorized file read/write | Canonical path and handle-based checks, capability scope, recheck at use |
 | Malicious/compromised MCP server | Data exfiltration, unsafe side effect | Per-tool allowlist, minimum scopes, schema/size/time validation, approval gates |
 | Malicious or vulnerable specialist engine | Host compromise or false result | Version pinning, isolation, resource caps, provenance and known-answer tests |
@@ -386,6 +407,10 @@ Record task/action ID, actor, capability, policy decision, approval reference/di
 | Database corruption / storage disconnect | Lost or inconsistent records | Transactional writes, integrity checks, backups, recovery tests |
 | Partial remote side effect / network loss | Unknown external state or duplicate action | Idempotency keys, reconciliation, no blind retries, explicit unknown state |
 | Audit log tampering or overcollection | Accountability failure or privacy harm | Append-oriented records, integrity protection, minimal retention and access control |
+
+### 9.2.1 Neural-process OS isolation acceptance properties
+
+The runtime isolation profile MUST be verified at the operating-system boundary, not inferred from prompts or the response schema. The process inspection and denial tests in P0-N31–P0-N36 MUST establish that the inference process has only the model/runtime resources and the bounded local IPC capability it needs. The tests must verify the deployed profile, not merely inspect a configuration file. An equivalent isolation mechanism is acceptable only if it demonstrates the same effective restrictions and is recorded in an owner-reviewed threat assessment. The selected mechanism remains an implementation decision; this subsection defines required properties, not a selected sandbox technology.
 
 ### 9.3 Security assumptions and exclusions
 
@@ -474,6 +499,31 @@ Minimum cross-component outcomes: `INVALID_INPUT`, `UNAUTHENTICATED`, `UNAUTHORI
 - Make side effects explicit and idempotent where possible.
 - Prefer local typed IPC for the thinker; engine transport is selected in its integration phase.
 - Record interface and schema compatibility tests before upgrades.
+
+### 11.9 Rule and policy data contracts
+
+A rule is a versioned, typed policy statement evaluated by the deterministic host. A policy is a scoped, versioned collection of rules and evaluation metadata. These are logical contracts; the concrete Rust AST and serialization format are specified in Phase 2.
+
+`RuleRecord` MUST contain:
+- `rule_id` and immutable `rule_version`.
+- `title`, `description` and `category`.
+- `authority_level`: `system_security`, `user_global`, `project` or `task`.
+- `scope_ref`: the exact user, project, workspace or task scope to which the rule applies.
+- `trigger`: a versioned typed predicate/expression tree over declared host facts and events; it is not arbitrary executable code or model-generated script.
+- `effect`: one of `ALLOW`, `DENY`, `REQUIRE_HUMAN`, `REQUIRE_VERIFICATION` or `CONSTRAIN`.
+- `prohibited_operations[]`, `required_capabilities[]` and `approval_requirements[]`.
+- `priority`: deterministic tie-break metadata only within the same authority level and applicable scope.
+- `provenance`: author/source, approval reference, creation event and evidence for the rule.
+- `lifecycle`: `DRAFT`, `ACTIVE`, `SUSPENDED`, `SUPERSEDED` or `RETIRED`, plus effective/expiry times where relevant.
+- `supersedes[]` and `change_approval_ref` for controlled revisions.
+
+`PolicyRecord` MUST contain:
+- `policy_id`, `policy_version`, `authority_level` and `scope_ref`.
+- `rule_refs[]` with exact rule identifiers and versions.
+- `conflict_strategy_version`, `provenance`, `lifecycle` and effective/expiry times.
+- `approval_ref` when the policy or its rules require owner/user authorization.
+
+Evaluation MUST be deterministic and fail closed. A lower-authority rule cannot override a higher-authority rule, regardless of its numeric priority. Priority may resolve only otherwise-compatible rules at the same authority level and scope. A prohibition or unmet approval requirement blocks the proposed action; a conflicting or indeterminate predicate MUST NOT produce an `ALLOW` decision and instead returns `DENY` or `REQUIRE_HUMAN` according to the approved policy. Changes to system security invariants require an owner-reviewed ADR; LFM3 and specialist engines cannot create, edit, activate, suspend or retire rules or policies. Rule evaluation and change history must be auditable.
 
 ## 12. Dependency policy
 

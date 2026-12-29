@@ -7,7 +7,7 @@ The repository setup and Phase 0 specification package establish documentation a
 
 | Phase | Name | Status | Acceptance evidence |
 |---:|---|---|---|
-| 0 | Master Specification and Architecture Freeze | Specification in review — owner approval and independent verification pending | [Specification](../specifications/phase-00-master-specification-v1.0.md); [traceability](phase-00-traceability.md); [verification plan](phase-00-verification-plan.md); [owner decisions](../decisions/phase-00-owner-decisions.md) |
+| 0 | Master Specification and Architecture Freeze | Specification in review — review findings addressed in follow-up revision; independent re-review and owner approval pending | [Specification](../specifications/phase-00-master-specification-v1.0.md); [traceability](phase-00-traceability.md); [verification plan](phase-00-verification-plan.md); [owner decisions](../decisions/phase-00-owner-decisions.md) |
 | 1 | Rust Cognitive Foundation | Not started | Not yet supplied |
 | 2 | Knowledge Representation and Rules | Not started | Not yet supplied |
 | 3 | Attention and Working Memory | Not started | Not yet supplied |
@@ -30,10 +30,11 @@ The repository setup and Phase 0 specification package establish documentation a
 ## Phase 0 outcome detail
 
 - Specification package: prepared and submitted for review.
-- Requirement traceability: drafted.
+- Requirement traceability: updated to enumerate INV-01 through INV-12 individually.
 - Owner decisions OD-01–OD-12: pending.
 - Proposed ADR-0002–ADR-0005: pending owner approval.
-- Documentation integrity CI: PASS — [run 52460325111](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52460325111) on head `2cc34d3e287174476ae8b06afba77ee66fdb09e2`; the Documentation integrity job and validation step completed successfully.
+- Independent review findings: corrections committed for cognition ownership, invariant traceability, OS-level neural isolation test coverage, rule/policy data contracts, specification index and evidence records; independent re-review is pending.
+- Documentation integrity CI: PASS on the pre-correction PR head — [run 52460434756](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52460434756) validated exact commit `a91310cfe109934a53c1b0ef2b098192adfc5d9a`. The review-correction commit requires its own CI run before its checks can be marked passed.
 - Runtime implementation tests: NOT RUN / NOT APPLICABLE to this documentation-only phase.
 - Independent review and final acceptance: BLOCKED pending owner approval and independent review.
 

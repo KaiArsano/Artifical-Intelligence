@@ -39,4 +39,4 @@ Confirm model/runtime identity and the no-authority interface; later approve mod
 
 ## Verification obligations
 
-Attempt tool/MCP/file/memory/rule access through prompt content and malformed protocol payloads; all must be rejected or remain inert. Prove the process has no direct capability using OS-level isolation tests. Verify host remains functional with model unavailable.
+Attempt tool/MCP/file/memory/rule access through prompt content and malformed protocol payloads; all must be rejected or remain inert. P0-N31–P0-N36 additionally verify OS-level network, mount/workspace, credential, process-execution, device and process-identity/capability boundaries. Prove the process has no direct capability using deployed OS-level isolation tests. Verify the host remains functional with the model absent, unavailable, crashed or timed out.
