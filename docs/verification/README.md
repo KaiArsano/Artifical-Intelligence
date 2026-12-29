@@ -18,6 +18,14 @@ A phase is not complete because its documents exist, the code compiles, a CI wor
 
 Use precise outcomes: PASS, FAIL, BLOCKED, NOT RUN, or NOT APPLICABLE. A solver's unknown, timeout or unsupported result is not a pass. A neural confidence claim is not verification.
 
+## Phase 0 evidence
+
+- [Phase 0 requirement-to-document traceability](phase-00-traceability.md) maps every requested Phase 0 requirement and invariant.
+- [Phase 0 verification plan](phase-00-verification-plan.md) defines documentation checks, runtime negative-test obligations, reproducibility and acceptance evidence.
+- [Phase 0 owner decisions](../decisions/phase-00-owner-decisions.md) tracks approval gates.
+
+The Phase 0 specification package is submitted for review. Runtime, isolation, authorization and hardware tests are not run because no implementation exists. The documentation-integrity workflow checks repository structure and roadmap continuity only; it is not Phase 0 acceptance.
+
 ## Review process
 
 1. Freeze the reviewed commit SHA and specification version.

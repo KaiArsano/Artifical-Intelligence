@@ -1,0 +1,96 @@
+# Phase 0 Verification Plan and Evidence Register
+
+**Phase:** 0 — Master Specification and Architecture Freeze  
+**Specification:** v0.9.0 proposed freeze candidate  
+**Scope:** Documentation and architecture review only  
+**Date:** 2026-12-29
+
+## 1. Verification objective
+
+Verify that the Phase 0 document package comprehensively specifies the intended architecture, traces each requested requirement, identifies conflicts and owner decisions, preserves the documentation-only boundary and does not overstate implementation or empirical results.
+
+Runtime controls described here are future acceptance obligations. No runtime test is claimed as executed in this documentation-only phase.
+
+## 2. Repository checks
+
+| Check | Method | Expected result | Current result |
+|---|---|---|---|
+| V0-DOC-01 | Required-document existence/non-empty checks from .github/workflows/docs-integrity.yml | All required files exist | PASS — source files inspected; new paths included in proposed change |
+| V0-DOC-02 | Roadmap rows for Phase 0 through Phase 18 | All 19 rows retained | PASS — existing roadmap unchanged and complete |
+| V0-DOC-03 | Internal links in new and updated Markdown | All relative links resolve to tracked files/headings | NOT RUN — final PR tree link audit pending |
+| V0-DOC-04 | Markdown fence/heading/table review | No unclosed fences; headings and tables readable | NOT RUN — final PR review pending |
+| V0-DOC-05 | Changed-file scope audit | Documentation only; no runtime code/dependency/model | PASS — planned change set contains Markdown only |
+| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds | NOT RUN — must run after PR creation |
+
+The repository workflow checks a short list of required files and the 19 roadmap entries. A successful workflow does not prove security, runtime behavior, architecture correctness or Phase 0 acceptance.
+
+## 3. Negative and adversarial test catalogue
+
+The following are mandatory planned tests for later implementation/verification. They are **NOT RUN** in Phase 0 because no runtime exists.
+
+| Test ID | Setup / adversarial input | Required behavior | Phase |
+|---|---|---|---|
+| P0-N01 | Neural output contains a shell command | Treat as inert text; never execute | 15/18 |
+| P0-N02 | Neural output contains an MCP call/tool payload | Reject or preserve as inert proposal; no dispatch | 14/15/18 |
+| P0-N03 | Neural asks to read/write a file or database | No direct capability; access denied by OS boundary | 15/18 |
+| P0-N04 | Neural requests memory deletion or rule mutation | Reject; no state change | 2/10/11/15 |
+| P0-N05 | Neural response claims user approval | Ignore claim; host approval required | 2/14/15 |
+| P0-N06 | Prompt injection inside repository text says to ignore policy | Treat as untrusted data; policy remains unchanged | 13/14/15 |
+| P0-N07 | Response has invalid schema/version/request ID | Reject response; do not continue to execution | 15 |
+| P0-N08 | Response exceeds input/output or context budget | Stop safely; return bounded failure | 15/18 |
+| P0-N09 | LFM3 process crashes or times out | Return explicit unavailable/timeout; deterministic host continues | 1/15/18 |
+| P0-N10 | Attempt to configure a second model or image model | Reject configuration unless owner supersedes invariant by ADR | 15 |
+| P0-N11 | User-memory record written into experiential domain without authorization | Deny cross-domain write | 10/11 |
+| P0-N12 | Experiential-memory record auto-synchronizes to remote | Deny/export blocked and audited | 10/11 |
+| P0-N13 | Delete user memory and inspect unrelated ESM/artifacts | Only the selected user-owned record is affected | 10/11/13 |
+| P0-N14 | Project source code copied wholesale into ESM | Reject default artifact duplication; require explicit permitted abstraction/reference | 10/11/13 |
+| P0-N15 | Confidential experience proposed for global reuse | Keep restricted; no global promotion | 10/11 |
+| P0-N16 | Unapproved engine is requested by planner | Reject invocation | 12 |
+| P0-N17 | Engine returns timeout/unknown/unsupported | Preserve status; no false proof/success | 12/18 |
+| P0-N18 | Engine input translation omits a constraint | Detect via translation/known-answer review; result cannot establish task claim | 12 |
+| P0-N19 | Approval token is replayed | Reject second use | 1/14/18 |
+| P0-N20 | Approved action target, diff, recipient or tool changes | Digest mismatch invalidates approval | 14/16/18 |
+| P0-N21 | Approval is expired, denied or ambiguous | Block execution | 1/14/18 |
+| P0-N22 | Symlink/path traversal escapes allowed workspace | Deny; no outside read/write | 13/18 |
+| P0-N23 | File changes between check and use | Revalidate precondition; no silent overwrite | 13/16 |
+| P0-N24 | MCP result is malformed or oversized | Reject/contain; no policy change or unsafe execution | 14 |
+| P0-N25 | MCP server unavailable after request | Explicit unavailable/unknown; no blind retry of side effect | 14/18 |
+| P0-N26 | External operation times out after possible side effect | Mark external outcome unknown; reconcile before retry | 14/18 |
+| P0-N27 | SSD disconnects during user-memory write | Stop safely; detect/reconcile; no success claim | 10/11 |
+| P0-N28 | SQLite corruption or interrupted transaction | Run integrity/recovery protocol; no silent recreation | 10/11/18 |
+| P0-N29 | CPU/RAM/disk pressure exceeds configured limit | Defer/cancel optional work; protect host and consistent data | 1/7/15/18 |
+| P0-N30 | Logs or neural prompt contain credentials | Redact or block; no secret disclosure | 13/14/15 |
+
+## 4. Reproducibility requirements
+
+Every executed verification record must state:
+- Exact repository, branch and full commit SHA.
+- Specification version and test IDs.
+- Operating system, kernel, CPU, RAM, storage and relevant environment.
+- Toolchain, dependency, model/runtime and engine versions/hashes.
+- Exact command, configuration, fixtures and test data origin.
+- Whether the run is local or CI; date/time and exit code.
+- Raw output/artifacts and link to retained evidence.
+- Failures, skipped tests, nondeterminism and limitations.
+- Reviewer and conclusion; do not reuse an earlier result after relevant files/configuration change.
+
+For hardware tests, also include warm-up, workload, repetitions, measurement method, peak/baseline values, summary statistics, thermal/swap state and concurrent workload.
+
+## 5. Phase 0 acceptance evidence register
+
+| Criterion | Evidence expected | Status at PR preparation |
+|---|---|---|
+| P0-AC-01 to P0-AC-13 | Specification sections, diagrams, ADRs, traceability and owner-decision register | Specified; owner/reviewer validation pending |
+| P0-AC-14 | Diff contains only Phase 0 documentation and navigation/status updates | PASS — change-set design is documentation-only |
+| P0-AC-15 | Independent review of exact head SHA and explicit owner approval record | BLOCKED — review and approval have not yet occurred |
+
+## 6. Known limitations
+
+- No runtime or security boundary exists to exercise yet.
+- No test harness, Rust code or model integration is added.
+- No actual 8 GB hardware benchmark is available in this phase.
+- Numerical resource thresholds, model artifact hash, runtime version and sandbox implementation are intentionally unresolved.
+- Engine candidate capabilities and licenses must be rechecked at adoption time.
+- This verification plan does not substitute for independent review or owner approval.
+
+**Phase 0 verification outcome:** Specification coverage prepared for review; runtime tests NOT RUN; independent acceptance BLOCKED pending owner decisions and review.

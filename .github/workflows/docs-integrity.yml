@@ -32,7 +32,19 @@ jobs:
             "docs/verification/phase-status.md"
           )
 
-          for file in "${required_files[@]}"; do
+          phase0_files=(
+            "docs/specifications/phase-00-master-specification-v1.0.md"
+            "docs/architecture/phase-0-architecture.md"
+            "docs/decisions/ADR-0002-memory-ownership-and-data-domains.md"
+            "docs/decisions/ADR-0003-bounded-neural-thinker-interface.md"
+            "docs/decisions/ADR-0004-consequential-action-authorization.md"
+            "docs/decisions/ADR-0005-specialist-engine-admission-governance.md"
+            "docs/decisions/phase-00-owner-decisions.md"
+            "docs/verification/phase-00-traceability.md"
+            "docs/verification/phase-00-verification-plan.md"
+          )
+
+          for file in "${required_files[@]}" "${phase0_files[@]}"; do
             test -s "$file" || { echo "::error file=$file::Required file is missing or empty"; exit 1; }
           done
 
@@ -43,4 +55,9 @@ jobs:
             }
           done
 
-          echo "Documentation structure and Phase 0–18 roadmap checks passed."
+          grep -Fq "| 0 | Master Specification and Architecture Freeze | Specification in review" docs/verification/phase-status.md || {
+            echo "::error file=docs/verification/phase-status.md::Phase 0 review status is missing"
+            exit 1
+          }
+
+          echo "Documentation structure, Phase 0 package and Phase 0–18 roadmap checks passed."
