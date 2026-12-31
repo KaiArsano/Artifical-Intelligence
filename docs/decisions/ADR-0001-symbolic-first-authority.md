@@ -1,8 +1,10 @@
 # ADR-0001: Symbolic-First Authority and Bounded Neural Consultation
 
-- **Status:** Provisional — pending Phase 0 architecture freeze
+- **Status:** Provisional — Phase 0 specification submitted; owner approval pending
 - **Date:** 2026-12-28
+- **Updated:** 2026-12-29
 - **Source:** Master Architecture and Development Plan, Version 1.1
+- **Formalization:** [Phase 0 Master Specification](../specifications/phase-00-master-specification-v1.0.md)
 
 ## Context
 
@@ -33,7 +35,8 @@ Adopt the following as the working architecture direction for Phase 0 formalizat
 - The one-model restriction, model suitability and resource profile require Phase 0/15 evaluation and actual benchmarking.
 - Specialist candidates and library licenses are not pre-approved by this ADR.
 - Memory abstraction does not automatically remove confidentiality or intellectual-property restrictions.
+- The Phase 0 proposal formalizes memory, action-authorization and engine-admission details in ADR-0002 through ADR-0005; those records are also provisional pending owner approval.
 
 ## Review required
 
-Phase 0 must formalize the interfaces, data models, authority semantics, threat model, resource budgets, failure behavior and acceptance tests. This ADR becomes Accepted only after that review; changes to the direction require a new ADR or a documented superseding revision.
+The Phase 0 specification now formalizes the interfaces, data models, authority semantics, threat model, resource policy, failure behavior and acceptance tests. The repository owner must review the specification and associated decision register. This ADR becomes Accepted only after that approval and the required independent verification; changes to the direction require a new ADR or a documented superseding revision.

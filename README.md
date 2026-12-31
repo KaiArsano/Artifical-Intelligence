@@ -2,7 +2,7 @@
 
 A **symbolic-first hybrid intelligence system** in which a custom Rust controller owns reasoning workflows, policy, memory, tools, execution and verification. A single bounded neural model may be consulted for proposals; it is not the agent, system operator or authority.
 
-> **Current status: Planning — Phase 0 specification is the next milestone.** This repository currently contains project documentation and governance scaffolding, not an implemented system. No performance, security or learning capability is claimed as complete.
+> **Current status: Planning — the Phase 0 specification package has been prepared and submitted for owner/independent review. Phase 0 is not yet accepted.** This repository contains project documentation and governance scaffolding, not an implemented system. No runtime, performance, security or learning capability is claimed as complete.
 
 ## Architecture at a glance
 
@@ -18,7 +18,7 @@ The intended initial deployment target is an 8 GB RAM, CPU-first Linux laptop. G
 
 The symbolic host retains operational authority at all times. Neural output is untrusted proposal data. LFM3 must not execute commands, access files independently, invoke MCP tools, administer persistent memory, alter rules or approve its own proposals. Human authorization remains required for decisions reserved to the user.
 
-~~~mermaid
+```mermaid
 flowchart TD
     U[User request] --> S[Symbolic controller — Rust]
     S --> P[Policy, permissions and task state]
@@ -33,7 +33,9 @@ flowchart TD
     H --> X
     X --> O[Observe and verify outcome]
     O --> M[Eligible experience abstraction and local learning]
-~~~
+```
+
+See the [Phase 0 architecture views](docs/architecture/phase-0-architecture.md) for authority, memory, neural-consultation and action-authorization diagrams.
 
 ## Architectural invariants
 
@@ -79,14 +81,15 @@ The proposed future Rust module layout is documented in the master plan. Impleme
 
 The project has 19 ordered phases, from Phase 0 (master specification and architecture freeze) through Phase 18 (final verification and performance). See [the phase roadmap](docs/plans/phase-roadmap.md).
 
-**Next milestone:** complete Phase 0. Do not treat this documentation scaffold as Phase 0 completion.
+**Current milestone:** review and approve the [Phase 0 master specification](docs/specifications/phase-00-master-specification-v1.0.md), including the [owner-decision register](docs/decisions/phase-00-owner-decisions.md). See [Phase status](docs/verification/phase-status.md).
 
 ## Start here
 
 1. Read the [Master Architecture and Development Plan, Version 1.1](docs/plans/master-architecture-and-development-plan-v1.1.md).
-2. Review the [architecture overview](docs/architecture/README.md) and [architecture decision record](docs/decisions/ADR-0001-symbolic-first-authority.md).
-3. Use the [phase specification template](docs/specifications/phase-specification-template.md) to prepare the Phase 0 specification.
-4. Track evidence and acceptance using [verification policy](docs/verification/README.md) and [phase status](docs/verification/phase-status.md).
+2. Review the [Phase 0 master specification](docs/specifications/phase-00-master-specification-v1.0.md) and [architecture diagrams](docs/architecture/phase-0-architecture.md).
+3. Review [ADR-0001](docs/decisions/ADR-0001-symbolic-first-authority.md) through [ADR-0005](docs/decisions/ADR-0005-specialist-engine-admission-governance.md) and the [owner-decision register](docs/decisions/phase-00-owner-decisions.md).
+4. Use the [phase specification template](docs/specifications/phase-specification-template.md) for later phases.
+5. Track evidence through [verification policy](docs/verification/README.md), [Phase 0 traceability](docs/verification/phase-00-traceability.md), [Phase 0 verification plan](docs/verification/phase-00-verification-plan.md) and [phase status](docs/verification/phase-status.md).
 
 ## Technology direction (provisional)
 
@@ -106,8 +109,9 @@ No repository license has been selected in this setup. Until a license is added,
 
 - [x] Repository documentation structure initialized.
 - [x] Master plan recorded as the source architecture document.
-- [ ] Phase 0 technical specification approved.
-- [ ] Phase 0 independently verified and accepted.
+- [x] Phase 0 specification package drafted and submitted for review.
+- [ ] Phase 0 owner approval and independent verification.
+- [ ] Phase 0 accepted.
 - [ ] Implementation phases started.
 
 See [phase status](docs/verification/phase-status.md).
