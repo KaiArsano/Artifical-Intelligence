@@ -1,11 +1,11 @@
 # Phase 0 — Master Specification and Architecture Freeze
 
 > **Status:** Proposed freeze candidate — owner approval and independent verification pending  
-> **Specification version:** 1.0.0-draft  
+> **Specification version:** 1.0.1-draft  
 > **Baseline:** Master Architecture and Development Plan, Version 1.1  
 > **Phase:** 0 — Master Specification and Architecture Freeze  
 > **Target:** CPU-first Linux laptop, approximately 8 GB RAM  
-> **Last updated:** 2026-12-29  
+> **Last updated:** 2026-12-31  
 > **Normative language:** MUST / MUST NOT express invariants or mandatory requirements; SHOULD / SHOULD NOT express strong defaults; MAY expresses an option. A MUST in this document is a proposed specification requirement until the owner approves this version.
 
 ## 1. Identity and purpose
@@ -466,7 +466,7 @@ The following logical contracts are architecture-level. Concrete Rust types, ser
 
 ### 11.3 Authorization decision
 
-`AuthorizationDecision`: `decision_id`, `action_digest`, `policy_version`, `decision` (`ALLOW`, `DENY`, `REQUIRE_HUMAN`), `reason_codes[]`, `scope`, `issued_at`, optional `expires_at`, optional `approval_ref`. It is host-generated, immutable for the decision instance and re-evaluated when action inputs or policy change.
+`AuthorizationDecision`: `decision_id`, `action_digest`, `policy_version`, `decision` (`ALLOW`, `DENY`, `REQUIRE_HUMAN`), `policy_evaluation_ref`, `reason_codes[]`, `scope`, `issued_at`, optional `expires_at`, optional `approval_ref`, `applied_constraints[]` and `verification_obligations[]`. It is host-generated, immutable for the decision instance and re-evaluated when action inputs, applicable facts or policy change. `ALLOW` is valid only when the linked policy evaluation is `ALLOW`, the required capability is active, all mandatory pre-execution constraints and verification obligations are satisfied, and any required human approval is valid. The model and specialist engines cannot create or alter this decision.
 
 ### 11.4 Neural protocol
 
@@ -523,7 +523,26 @@ A rule is a versioned, typed policy statement evaluated by the deterministic hos
 - `conflict_strategy_version`, `provenance`, `lifecycle` and effective/expiry times.
 - `approval_ref` when the policy or its rules require owner/user authorization.
 
-Evaluation MUST be deterministic and fail closed. A lower-authority rule cannot override a higher-authority rule, regardless of its numeric priority. Priority may resolve only otherwise-compatible rules at the same authority level and scope. A prohibition or unmet approval requirement blocks the proposed action; a conflicting or indeterminate predicate MUST NOT produce an `ALLOW` decision and instead returns `DENY` or `REQUIRE_HUMAN` according to the approved policy. Changes to system security invariants require an owner-reviewed ADR; LFM3 and specialist engines cannot create, edit, activate, suspend or retire rules or policies. Rule evaluation and change history must be auditable.
+The deterministic evaluator returns a `PolicyEvaluationResult`; it does not execute an action and does not itself issue an `AuthorizationDecision`.
+
+Logical result contracts:
+
+- `ConstraintRequirement`: `constraint_id`, `constraint_kind`, typed/versioned `parameters`, `scope_ref` and `source_rule_ref`. Parameters are schema-validated and MUST NOT contain arbitrary executable code.
+- `VerificationRequirement`: `requirement_id`, `verification_method_ref`, `target_ref`, `source_rule_ref`, `stage` (`BEFORE_EXECUTION` or `AFTER_EXECUTION`), `expected_condition_ref`, required evidence and `on_failure` (`DENY`, `FAILED` or `UNKNOWN`).
+- `PolicyEvaluationResult`: `evaluation_id`, `policy_refs[]`, `applicable_rule_refs[]`, `evaluated_at`, `outcome` (`ALLOW`, `DENY`, `REQUIRE_HUMAN`, `UNRESOLVED` or `CONFLICT`), `applied_constraints[]`, `verification_obligations[]`, `unresolved_predicates[]`, `conflict_refs[]`, `reason_codes[]` and provenance for the host facts and exact policy/rule versions used.
+
+The effect-to-result mapping is normative:
+1. `DENY` is a veto for every applicable scope. No lower-authority `ALLOW`, priority value or neural proposal can override it.
+2. `ALLOW` contributes a grant but cannot override a prohibition, missing capability, unresolved condition or required human approval. Absence of an applicable grant defaults to `DENY`.
+3. `REQUIRE_HUMAN` yields that outcome and cannot become `ALLOW` until an authorized human decision is recorded and policy is re-evaluated.
+4. `CONSTRAIN` contributes typed constraints. Compatible constraints are combined according to their declared kind; an incompatible or unsatisfiable set yields `CONFLICT`, and an unsupported kind yields `UNRESOLVED`. No constraint may be silently dropped.
+5. `REQUIRE_VERIFICATION` contributes typed obligations. `BEFORE_EXECUTION` obligations must pass before authorization can be `ALLOW`. `AFTER_EXECUTION` obligations are attached to the action result; the action cannot be marked `COMPLETED` until they pass. Failure or inconclusive evidence maps to the declared failure outcome, never success.
+6. A predicate depending on an unknown, stale or unsupported host fact is recorded in `unresolved_predicates[]` and yields `UNRESOLVED`, unless a stricter applicable rule already yields `DENY` or `REQUIRE_HUMAN`. Unknown is not false.
+7. Applicable `DENY` remains a veto; constraints are combined rather than replaced. An unresolved rule conflict or indeterminate combination yields `CONFLICT` or `UNRESOLVED`, not `ALLOW`.
+
+The host may create an `AuthorizationDecision` of `ALLOW` only from an `ALLOW` policy evaluation after checking active capabilities, preconditions and required human approval. `REQUIRE_VERIFICATION` and `CONSTRAIN` are rule effects, not authorization-decision enum values: they are preserved as obligations/constraints in the evaluation result and host authorization/action record. Post-execution obligations govern whether the outcome may be marked completed.
+
+LFM3 and specialist engines cannot create, edit, activate, suspend or retire rules or policies. Rule evaluation, applied constraints, verification evidence and change history must be auditable.
 
 ## 12. Dependency policy
 
@@ -612,6 +631,7 @@ Phase 0 is not `Accepted` until P0-AC-01 through P0-AC-14 have evidence and P0-A
 | CR-06 | User-owned memory may be remote, but privacy/deletion/backup semantics are not frozen. | No remote use until user chooses provider, encryption/key custody, sync and history-erasure policy. | Decide before enabling remote backend. |
 | CR-07 | No exact hardware profile or numerical budget exists. | Define measurement protocol now; select caps after actual baseline. | Supply target machine and approve caps later. |
 | CR-08 | Repository has no selected license. | Phase 0 adds no license and makes no reuse assumption. | Owner decides separately. |
+| CR-09 | `RuleRecord.effect` includes `CONSTRAIN` and `REQUIRE_VERIFICATION`, while the original authorization contract exposed only an authorization decision. | Separate deterministic `PolicyEvaluationResult` from host-issued `AuthorizationDecision`; define typed constraints, verification obligations and fail-closed outcomes in Section 11.9. | Owner approves the logical architecture; Phase 2 defines concrete ASTs, evaluator algorithms and executable tests. |
 
 ## 16. Change control and phase boundaries
 

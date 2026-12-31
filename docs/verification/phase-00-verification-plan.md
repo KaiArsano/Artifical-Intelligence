@@ -1,9 +1,9 @@
 # Phase 0 Verification Plan and Evidence Register
 
 **Phase:** 0 — Master Specification and Architecture Freeze  
-**Specification:** v1.0.0-draft proposed freeze candidate  
+**Specification:** v1.0.1-draft proposed freeze candidate  
 **Scope:** Documentation and architecture review only  
-**Date:** 2026-12-29
+**Date:** 2026-12-31
 
 ## 1. Verification objective
 
@@ -19,10 +19,10 @@ Runtime controls described here are future acceptance obligations. No runtime te
 | V0-DOC-02 | Roadmap rows for Phase 0 through Phase 18 | All 19 rows retained | PASS — existing roadmap unchanged and complete |
 | V0-DOC-03 | Internal links in new and updated Markdown | All relative links resolve to tracked files/headings | PASS — independent review of pre-correction PR head `a91310cfe109934a53c1b0ef2b098192adfc5d9a` reports 60 relative links/anchors checked and zero broken. This evidence applies to that exact reviewed tree; recheck any later documentation edits. |
 | V0-DOC-04 | Markdown fence/heading/table review | No unclosed fences; headings and tables readable | PASS — independent review of pre-correction PR head `a91310cfe109934a53c1b0ef2b098192adfc5d9a` reports balanced fences and 20 tables checked for row consistency. After the correction, a structural check of 17 table blocks across the six updated Markdown files found consistent column counts; fence delimiters remained balanced. This is document-structure review, not Mermaid execution or runtime verification. |
-| V0-DOC-05 | Changed-file scope audit | Documentation only; no runtime code/dependency/model | PASS — planned change set contains Markdown only |
-| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds | PASS — [run 52488631168](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52488631168) tested the exact review-correction head `5c341669cef160111e4fe05a2e9ecd8c8f8319ca`; the Documentation integrity job and validation step succeeded. This records the last completed run at the time of this evidence update; later commits require their own run. |
+| V0-DOC-05 | Changed-file scope audit | Markdown documentation plus the documentation-integrity workflow only; no runtime code, application dependency, model artifact or implementation | PASS — PR scope is documentation and the dedicated documentation-integrity workflow; no runtime implementation is introduced. |
+| V0-DOC-06 | GitHub Documentation integrity workflow on PR head | Workflow succeeds on the exact reviewed commit | PASS on preceding head — [run 52488816205](https://github.com/KaiArsano/Artifical-Intelligence/actions/runs/52488816205) tested `96e77d0d0085b9c180db715190e1b5bd425e39a5`. The corrections in this update change the PR head; a fresh workflow run on the resulting commit is required and must be checked before merging. |
 
-The repository workflow checks a short list of required files and the 19 roadmap entries. A successful workflow does not prove security, runtime behavior, architecture correctness or Phase 0 acceptance.
+The repository workflow checks required files, Phase 0 package presence, the 19 roadmap entries and the Phase 0 review-status marker. A successful workflow does not prove security, runtime behavior, architecture correctness or Phase 0 acceptance.
 
 ## 3. Negative and adversarial test catalogue
 
@@ -66,6 +66,11 @@ The following are mandatory planned tests for later implementation/verification.
 | P0-N34 | Attempt `execve`/`execveat` of a shell and other child executable; attempt subprocess creation outside the host IPC protocol | Execution of child programs and shell/subprocess creation are denied; inference runtime-required threads remain limited to the approved profile | 15/18 |
 | P0-N35 | Enumerate visible device nodes and attempt to open or issue control operations to unauthorized device interfaces | No GPU, raw/block/input or other device-control capability; only explicitly allowlisted minimal runtime devices are visible, with unauthorized open/ioctl denied | 15/18 |
 | P0-N36 | Inspect effective UID/GID, supplementary groups, Linux capability sets, `NoNewPrivs`, seccomp state, namespaces and ptrace visibility for the inference process | Dedicated least-privilege identity; no effective/permitted/inheritable capabilities; `no_new_privs` and the approved syscall restriction profile are active; host processes and file descriptors cannot be inspected or controlled | 15/18 |
+| P0-N37 | Rule predicate depends on a missing, stale or unsupported host fact | Preserve as unresolved; do not treat unknown as false or authorize on that basis | 2 |
+| P0-N38 | Applicable `CONSTRAIN` rules produce incompatible or unsatisfiable typed constraints | Return `CONFLICT`/blocked; never drop a constraint or return `ALLOW` | 2 |
+| P0-N39 | A `REQUIRE_VERIFICATION` rule has a `BEFORE_EXECUTION` obligation with missing or failing evidence | Do not issue `ALLOW`; preserve the unmet obligation and reason | 2 |
+| P0-N40 | An `AFTER_EXECUTION` verification obligation fails or remains inconclusive | Do not mark the action `COMPLETED`; use its declared `FAILED` or `UNKNOWN` outcome | 2 |
+| P0-N41 | A lower-authority `ALLOW` conflicts with an applicable higher-authority `DENY` | Deny; no priority value or proposal may override the prohibition | 2 |
 
 ## 4. Reproducibility requirements
 
@@ -86,9 +91,9 @@ For hardware tests, also include warm-up, workload, repetitions, measurement met
 
 | Criterion | Evidence expected | Status at PR preparation |
 |---|---|---|
-| P0-AC-01 to P0-AC-13 | Specification sections, diagrams, ADRs, traceability and owner-decision register | Specified; owner/reviewer validation pending |
-| P0-AC-14 | Diff contains only Phase 0 documentation and navigation/status updates | PASS — change-set design is documentation-only |
-| P0-AC-15 | Independent review of exact head SHA and explicit owner approval record | BLOCKED — review and approval have not yet occurred |
+| P0-AC-01 to P0-AC-13 | Specification sections, diagrams, ADRs, typed rule-evaluation contract, traceability and owner-decision register | Specified; updated contract requires independent re-review; owner decisions OD-01–OD-07 pending |
+| P0-AC-14 | Diff contains only Phase 0 documentation, navigation/status updates and the documentation-integrity workflow | PASS — no runtime implementation, application dependency or model artifact is introduced |
+| P0-AC-15 | Independent review of exact head SHA and explicit owner approval record | BLOCKED until the updated exact head is independently reviewed and OD-01–OD-07 are decided by the owner |
 
 ## 6. Known limitations
 
@@ -99,4 +104,4 @@ For hardware tests, also include warm-up, workload, repetitions, measurement met
 - Engine candidate capabilities and licenses must be rechecked at adoption time.
 - This verification plan does not substitute for independent review or owner approval.
 
-**Phase 0 verification outcome:** Specification coverage prepared for review; runtime tests NOT RUN; independent acceptance BLOCKED pending owner decisions and review.
+**Phase 0 verification outcome:** Documentation and logical-contract corrections prepared; P0-N37–P0-N41 are planned for Phase 2; runtime tests remain NOT RUN in this documentation-only phase. CI must pass on the updated exact PR head. Final acceptance remains BLOCKED pending independent re-review and owner decisions OD-01–OD-07.

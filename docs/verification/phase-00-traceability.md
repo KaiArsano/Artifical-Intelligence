@@ -1,6 +1,6 @@
 # Phase 0 Requirement-to-Document Traceability
 
-**Specification:** [Phase 0 Master Specification v1.0.0-draft](../specifications/phase-00-master-specification-v1.0.md)  
+**Specification:** [Phase 0 Master Specification v1.0.1-draft](../specifications/phase-00-master-specification-v1.0.md)  
 **Status:** Mapping prepared; review and owner acceptance pending.
 
 | Requirement | Coverage in specification | Supporting artifact / record | Verification evidence |
@@ -14,7 +14,7 @@
 | RQ-07 Tool permissions and human authorization | §8 | ADR-0004; Architecture Views §4 | P0-AC-07; approval replay/denial tests |
 | RQ-08 Security boundaries and threat model | §9 | SECURITY.md; Verification Plan | P0-AC-08; threat-to-test mapping |
 | RQ-09 Resource budgets and target hardware | §10 | benchmarks/README.md | P0-AC-09; target-hardware benchmark record |
-| RQ-10 Data models, interfaces, dependencies, failure | §§11.1–11.9, 12–13 | Architecture Views §5 | P0-AC-10; contract/recovery tests |
+| RQ-10 Data models, interfaces, dependencies, failure | §§11.1–11.9, 12–13, including typed policy-evaluation and authorization-result contracts | Architecture Views §5; Section 11.9 of the master specification | P0-AC-10; P0-N37–N41; contract/recovery tests |
 | RQ-11 Verification, acceptance, negative tests, reproducibility | §14 | Phase 0 Verification Plan | P0-AC-11; independent review record |
 | RQ-12 Risks, contradictions and owner decisions | §§15–17 | Owner Decision Register; ADR-0002–0005 | P0-AC-12; owner-decision audit |
 | RQ-13 Every user-mandated architecture constraint | §§2, 5–10 | ADRs 0001–0005 and diagrams | Constraint-by-constraint diff/spec audit |
@@ -37,6 +37,18 @@
 | INV-10 — Unknown, timeout and incomplete outcomes are not success | §§2, 3.3, 11.7, 13 | Explicit result algebra and no optimistic success defaults | P0-N17, P0-N25–N28; timeout/unknown/partial-outcome tests |
 | INV-11 — Prompts and neural explanations are not security controls or proof | §§2, 3.1, 6.6, 9.4, 14.2 | OS/host enforcement; substantive validation and evidence-backed result labels | P0-N01–N08, P0-N19–N24; prompt-injection and false-confidence/approval tests |
 | INV-12 — Neural failure cannot disable unrelated deterministic capabilities | §§1.2, 4.1, 6.6, 13.1 | Optional lazy adapter; dependency isolation; deterministic path independent of inference process | P0-N09; run the non-neural functional suite with model absent, crashed and timed out |
+
+## Rule-effect and authorization-contract traceability
+
+| Rule effect / condition | Required `PolicyEvaluationResult` representation | Host authorization / outcome rule | Planned verification |
+|---|---|---|---|
+| `ALLOW` | Applicable grant with source rule and policy versions | Cannot override a deny, unmet constraint, missing capability or required approval | P0-N41 |
+| `DENY` | Deny outcome and governing rule reference | Veto; no lower-authority allow can override it | P0-N41 |
+| `REQUIRE_HUMAN` | Human-required outcome and approval reason | No authorization until the human decides and policy is re-evaluated | P0-N05, P0-N21 |
+| `CONSTRAIN` | Typed `applied_constraints[]` with scope and source rule | Constraints are combined; incompatible sets do not authorize | P0-N38 |
+| `REQUIRE_VERIFICATION` | Typed before/after-execution obligations | Pre-execution obligations gate authorization; post-execution obligations gate completion | P0-N39, P0-N40 |
+| Unknown predicate / unsupported fact | `unresolved_predicates[]` and `UNRESOLVED` outcome | Never treated as false or as permission | P0-N37 |
+| Conflicting applicable rules | `conflict_refs[]` and `CONFLICT` outcome | No optimistic allow; preserve vetoes and escalate/deny | P0-N38, P0-N41 |
 
 ## Coverage notes
 
