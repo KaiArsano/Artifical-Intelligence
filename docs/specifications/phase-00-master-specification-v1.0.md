@@ -528,7 +528,7 @@ The deterministic evaluator returns a `PolicyEvaluationResult`; it does not exec
 Logical result contracts:
 
 - `ConstraintRequirement`: `constraint_id`, `constraint_kind`, typed/versioned `parameters`, `scope_ref` and `source_rule_ref`. Parameters are schema-validated and MUST NOT contain arbitrary executable code.
-- `VerificationRequirement`: `requirement_id`, `verification_method_ref`, `target_ref`, `source_rule_ref`, `stage` (`BEFORE_EXECUTION` or `AFTER_EXECUTION`), `expected_condition_ref`, required evidence and `on_failure` (`DENY`, `FAILED` or `UNKNOWN`).
+- `VerificationRequirement`: `requirement_id`, `verification_method_ref`, `target_ref`, `source_rule_ref`, `stage` (`BEFORE_EXECUTION` or `AFTER_EXECUTION`), `expected_condition_ref`, required evidence and `on_failure`. Valid stage/outcome pairs are `BEFORE_EXECUTION` with `DENY` for a disproved condition or `UNKNOWN` for inconclusive evidence; `AFTER_EXECUTION` with `FAILED` for a disproved postcondition or `UNKNOWN` for inconclusive evidence. An after-execution obligation MUST NOT map to `DENY`, because the action may already have produced a side effect.
 - `PolicyEvaluationResult`: `evaluation_id`, `policy_refs[]`, `applicable_rule_refs[]`, `evaluated_at`, `outcome` (`ALLOW`, `DENY`, `REQUIRE_HUMAN`, `UNRESOLVED` or `CONFLICT`), `applied_constraints[]`, `verification_obligations[]`, `unresolved_predicates[]`, `conflict_refs[]`, `reason_codes[]` and provenance for the host facts and exact policy/rule versions used.
 
 The effect-to-result mapping is normative:
@@ -536,7 +536,7 @@ The effect-to-result mapping is normative:
 2. `ALLOW` contributes a grant but cannot override a prohibition, missing capability, unresolved condition or required human approval. Absence of an applicable grant defaults to `DENY`.
 3. `REQUIRE_HUMAN` yields that outcome and cannot become `ALLOW` until an authorized human decision is recorded and policy is re-evaluated.
 4. `CONSTRAIN` contributes typed constraints. Compatible constraints are combined according to their declared kind; an incompatible or unsatisfiable set yields `CONFLICT`, and an unsupported kind yields `UNRESOLVED`. No constraint may be silently dropped.
-5. `REQUIRE_VERIFICATION` contributes typed obligations. `BEFORE_EXECUTION` obligations must pass before authorization can be `ALLOW`. `AFTER_EXECUTION` obligations are attached to the action result; the action cannot be marked `COMPLETED` until they pass. Failure or inconclusive evidence maps to the declared failure outcome, never success.
+5. `REQUIRE_VERIFICATION` contributes typed obligations. `BEFORE_EXECUTION` obligations must pass before authorization can be `ALLOW`; a disproved condition yields `DENY`, while inconclusive evidence yields `UNKNOWN`/blocked. `AFTER_EXECUTION` obligations are attached to the action result; the action cannot be marked `COMPLETED` until they pass. A disproved postcondition yields `FAILED`, and inconclusive evidence yields `UNKNOWN`; neither outcome is success.
 6. A predicate depending on an unknown, stale or unsupported host fact is recorded in `unresolved_predicates[]` and yields `UNRESOLVED`, unless a stricter applicable rule already yields `DENY` or `REQUIRE_HUMAN`. Unknown is not false.
 7. Applicable `DENY` remains a veto; constraints are combined rather than replaced. An unresolved rule conflict or indeterminate combination yields `CONFLICT` or `UNRESOLVED`, not `ALLOW`.
 

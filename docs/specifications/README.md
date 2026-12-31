@@ -4,7 +4,7 @@ Every phase begins with a detailed technical specification. The master plan is i
 
 ## Phase 0
 
-[Phase 0 — Master Specification and Architecture Freeze](phase-00-master-specification-v1.0.md) is the proposed freeze candidate (version 1.0.0-draft). It formalizes identity, authority, cognition, memory ownership, neural delegation, engine governance, action authorization, security, resource policy, interfaces, failure behavior and verification.
+[Phase 0 — Master Specification and Architecture Freeze](phase-00-master-specification-v1.0.md) is the proposed freeze candidate (version 1.0.1-draft). It formalizes identity, authority, cognition, memory ownership, neural delegation, engine governance, action authorization, security, resource policy, interfaces, failure behavior and verification.
 
 The specification remains pending owner approval and independent verification. Review the [owner-decision register](../decisions/phase-00-owner-decisions.md), [Phase 0 traceability matrix](../verification/phase-00-traceability.md) and [Phase 0 verification plan](../verification/phase-00-verification-plan.md).
 
